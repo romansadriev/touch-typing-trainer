@@ -1,0 +1,135 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- ============================== HOME / LESSON LIST ============================== -->
+    <sys:String x:Key="Str_Subtitle">Touch typing course based on the book's method ({0}). Profile: {1}.</sys:String>
+    <sys:String x:Key="Str_LayoutNameRu">Russian (ЙЦУКЕН)</sys:String>
+    <sys:String x:Key="Str_LayoutNameEn">English (QWERTY)</sys:String>
+    <sys:String x:Key="Str_CourseProgress">{0}/{1} lessons passed</sys:String>
+    <sys:String x:Key="Str_LessonPrefix" xml:space="preserve">Lesson </sys:String>
+    <sys:String x:Key="Str_Next">NEXT</sys:String>
+    <sys:String x:Key="Str_Start">Start</sys:String>
+    <sys:String x:Key="Str_Locked">Locked</sys:String>
+    <sys:String x:Key="Str_LockedReason">Pass lesson {0} first (no more than {1:0}% errors)</sys:String>
+    <sys:String x:Key="Str_Achievements">Achievements</sys:String>
+    <sys:String x:Key="Str_SwitchProfile">Switch profile</sys:String>
+
+    <!-- ============================== LESSON SCREEN ============================== -->
+    <sys:String x:Key="Str_HideTips">ⓘ Hide tips on how to practice</sys:String>
+    <sys:String x:Key="Str_ShowTips">ⓘ Show tips on how to practice</sys:String>
+    <sys:String x:Key="Str_ErrorSoundOn">Error sound: on</sys:String>
+    <sys:String x:Key="Str_ErrorSoundOff">Error sound: off</sys:String>
+    <sys:String x:Key="Str_TipLookAtTextBold">Look at the text you're typing</sys:String>
+    <sys:String x:Key="Str_TipLookAtTextRest">— not the keyboard or your hands. The on-screen keyboard and finger highlights are there to help you memorize which finger hits which key once, not to be watched while you type.</sys:String>
+    <sys:String x:Key="Str_TipHomePositionBold">Keep your fingers on the home row</sys:String>
+    <!-- {0}/{1} — the actual home-row letters of the LAYOUT being practiced (not the UI language!),
+         see LessonViewModel.TipHomePositionText — otherwise English UI over a Russian layout
+         would wrongly claim ASDF/JKL; when the keys are actually ФЫВА/ОЛДЖ. -->
+    <sys:String x:Key="Str_TipHomePositionRest">(left hand — {0}, right hand — {1}) and return them there after every keystroke.</sys:String>
+    <sys:String x:Key="Str_TipColorsBold">Colors match:</sys:String>
+    <sys:String x:Key="Str_TipColorsRest">a key's color is the same as the finger that should press it, shown below the keyboard. Not sure which finger to use — check which one lights up.</sys:String>
+    <sys:String x:Key="Str_CorrectionBanner">Error correction — practicing the mixed-up key pair</sys:String>
+    <sys:String x:Key="Str_WrongKeyBanner">Wrong key — press the correct one to continue</sys:String>
+    <sys:String x:Key="Str_Speed">SPEED</sys:String>
+    <sys:String x:Key="Str_Errors">ERRORS</sys:String>
+    <sys:String x:Key="Str_StrokesPerMinuteUnit">strokes/min</sys:String>
+    <sys:String x:Key="Str_LessonProgress">Lesson progress: {0}%</sys:String>
+    <sys:String x:Key="Str_BackToList">Back to lesson list</sys:String>
+    <sys:String x:Key="Str_FinishLesson">Finish lesson</sys:String>
+    <sys:String x:Key="Str_Space">SPACE</sys:String>
+
+    <!-- ============================== LESSON SUMMARY ============================== -->
+    <sys:String x:Key="Str_LessonSummaryHeading">Lesson summary</sys:String>
+    <sys:String x:Key="Str_PassedStatus">Lesson passed — next lesson unlocked.</sys:String>
+    <sys:String x:Key="Str_FailedStatus">Lesson not passed: no more than {0:0}% errors allowed. Try again.</sys:String>
+    <sys:String x:Key="Str_SpeedLabel">Speed</sys:String>
+    <sys:String x:Key="Str_ErrorsLabel">Errors</sys:String>
+    <sys:String x:Key="Str_TotalKeystrokes">Total keystrokes</sys:String>
+    <sys:String x:Key="Str_RetryLesson">Try again</sys:String>
+
+    <!-- ============================== ACHIEVEMENTS ============================== -->
+    <sys:String x:Key="Str_AchievementsHeading">Achievements</sys:String>
+    <sys:String x:Key="Str_SpeedByAttemptChart">SPEED BY ATTEMPT (STROKES/MIN)</sys:String>
+    <sys:String x:Key="Str_NoResults">No completed attempts yet — finish a lesson and click "Finish lesson".</sys:String>
+    <sys:String x:Key="Str_KeystrokesUnit">keystrokes</sys:String>
+
+    <!-- ============================== TYPING SPEED EXAM ============================== -->
+    <sys:String x:Key="Str_ExamNotTakenYet">Take the initial exam now, so you can see how far you've come later.</sys:String>
+    <sys:String x:Key="Str_ExamInitialOnly">Initial result: {0:0.#} {1}. Take the final exam later to see the difference.</sys:String>
+    <sys:String x:Key="Str_StartInitialExam">Initial exam</sys:String>
+    <sys:String x:Key="Str_StartFinalExam">Final exam</sys:String>
+    <sys:String x:Key="Str_InitialExamHeading">Initial exam</sys:String>
+    <sys:String x:Key="Str_FinalExamHeading">Final exam</sys:String>
+    <sys:String x:Key="Str_ExamGoal">Type the text once at your normal pace — this measures your speed and accuracy, it isn't a lesson.</sys:String>
+    <sys:String x:Key="Str_ExamProgress">Exam progress: {0}%</sys:String>
+    <sys:String x:Key="Str_FinishExam">Finish exam</sys:String>
+    <sys:String x:Key="Str_ExamBaselineSaved">Initial result saved — the comparison will appear after the final exam.</sys:String>
+    <!-- {0}/{1} — speed before/after, {2} — unit, {3} — signed percent change. -->
+    <sys:String x:Key="Str_SpeedComparison">Speed: {0:0.#} → {1:0.#} {2} ({3})</sys:String>
+    <sys:String x:Key="Str_ErrorRateComparison">Errors: {0:0.#%} → {1:0.#%}</sys:String>
+    <sys:String x:Key="Str_FinalExamLockedReason">Pass all lessons first to unlock the final exam.</sys:String>
+    <sys:String x:Key="Str_ExamReadyForFinal">All lessons passed — you can take the final exam now.</sys:String>
+    <sys:String x:Key="Str_ExamFinalOnly">Final result: {0:0.#} {1}.</sys:String>
+
+    <!-- ============================== PROFILE SELECTION / WINDOW ============================== -->
+    <sys:String x:Key="Str_AppTitle">Touch Typing Trainer</sys:String>
+    <sys:String x:Key="Str_ProfileHeading">Who is practicing?</sys:String>
+    <sys:String x:Key="Str_ProfileSubtitle">Local profiles — each one has its own progress and achievement record.</sys:String>
+    <sys:String x:Key="Str_ProfileEnter">Open</sys:String>
+    <sys:String x:Key="Str_ProfileRename">Rename</sys:String>
+    <sys:String x:Key="Str_ProfileDelete">Delete</sys:String>
+    <sys:String x:Key="Str_ProfileSave">Save</sys:String>
+    <sys:String x:Key="Str_ProfileCancel">Cancel</sys:String>
+    <sys:String x:Key="Str_ProfileDeleteConfirmPrefix">Delete profile “</sys:String>
+    <sys:String x:Key="Str_ProfileDeleteConfirmSuffix">”? All of its progress and achievement records will be erased permanently.</sys:String>
+    <sys:String x:Key="Str_ProfileDeleteYes">Yes, delete</sys:String>
+    <sys:String x:Key="Str_ProfileEnglishLayoutOption">English layout (QWERTY) — Russian (ЙЦУКЕН) is the default</sys:String>
+    <sys:String x:Key="Str_ProfileCreate">New profile</sys:String>
+    <sys:String x:Key="Str_ProfileNameEmpty">Enter a profile name.</sys:String>
+    <sys:String x:Key="Str_ProfileNameTaken">A profile with this name already exists.</sys:String>
+
+    <!-- ============================== TRAINING AND MEASUREMENTS ============================== -->
+    <sys:String x:Key="Str_Training">Training and measurements</sys:String>
+    <sys:String x:Key="Str_TrainingHeading">Training and speed measurements</sys:String>
+    <sys:String x:Key="Str_TrainingSubtitle">Achievement record from the book: typing speed on texts, cryptograms, syllables and endings. Training is a measurement, an exercise and a second measurement; what matters is not the absolute speed but the gain. Give about half of your time to texts.</sys:String>
+    <sys:String x:Key="Str_TrainingRecommendedHeading">WHAT TO PRACTICE NOW</sys:String>
+    <sys:String x:Key="Str_TrainingTextRowTitle">{0}, {1}-min measurement</sys:String>
+    <sys:String x:Key="Str_TrainingExerciseLabel">ex. {0}</sys:String>
+    <sys:String x:Key="Str_TrainingBest">best: {0:0}</sys:String>
+    <sys:String x:Key="Str_TrainingNotMeasured">not measured yet</sys:String>
+    <sys:String x:Key="Str_TrainingTrain">Practice</sys:String>
+    <sys:String x:Key="Str_TrainingMeasure30">Measure 30 s</sys:String>
+    <sys:String x:Key="Str_TrainingMeasureMinutes">Measure {0} min</sys:String>
+    <sys:String x:Key="Str_TrainingPlateau">Your text typing speed is holding in the {0}–{1} strokes/min zone. Most learners pause at this speed: progress comes in steps, and a plateau is usually followed by a jump. Keep alternating exercises.</sys:String>
+    <sys:String x:Key="Str_ReasonMeasureTextFirst">Start by measuring your text typing speed: every other indicator is compared with it.</sys:String>
+    <sys:String x:Key="Str_ReasonNotMeasured">Not measured yet.</sys:String>
+    <sys:String x:Key="Str_ReasonNotMeasuredWithTarget">Not measured yet. The norm for your text speed: {0:0} strokes/min or more.</sys:String>
+    <sys:String x:Key="Str_ReasonSyllablesBehind">Now {0:0} strokes/min, but syllables should exceed text speed by 40–50: aim for {1:0} strokes/min or more.</sys:String>
+    <sys:String x:Key="Str_ReasonVowelsBehind">Now {0:0} strokes/min — more than 20 behind text speed: aim for {1:0} strokes/min or more.</sys:String>
+    <sys:String x:Key="Str_ReasonAnchorPairTooClose">Now {0:0} strokes/min, but this cryptogram should exceed text speed by 30–40: aim for {1:0} strokes/min or more.</sys:String>
+    <sys:String x:Key="Str_ReasonCryptogramBehind">Now {0:0} strokes/min with a text speed of {1:0}: the cryptogram will shorten pauses between packets of characters.</sys:String>
+    <sys:String x:Key="Str_ReasonKeepInRotation">All ratios are within the norm. This exercise has gone the longest without practice.</sys:String>
+    <sys:String x:Key="Str_TrainingStepMeasureOnly">SPEED MEASUREMENT</sys:String>
+    <sys:String x:Key="Str_TrainingStepMeasureBefore">STEP 1 OF 3 · MEASUREMENT BEFORE PRACTICE</sys:String>
+    <sys:String x:Key="Str_TrainingStepPractice">STEP 2 OF 3 · PRACTICE</sys:String>
+    <sys:String x:Key="Str_TrainingStepMeasureAfter">STEP 3 OF 3 · MEASUREMENT AFTER PRACTICE</sys:String>
+    <sys:String x:Key="Str_TrainingMeasureStartHint">The measurement starts with your first keystroke and lasts {0}. Type at your usual pace, without rushing.</sys:String>
+    <sys:String x:Key="Str_TrainingMeasuringHint">Measuring — type at your usual pace.</sys:String>
+    <sys:String x:Key="Str_TrainingMeasurementDone">Measurement finished and saved to the record.</sys:String>
+    <sys:String x:Key="Str_TrainingPracticeHint">Recommended length: about {0} min. When you are done, press “Finish and measure”.</sys:String>
+    <sys:String x:Key="Str_TrainingIntermission">Before practice: {0:0} {1}, errors {2:0.#%}. Now practice for about {3} minutes, then measure again.</sys:String>
+    <sys:String x:Key="Str_TrainingStartPractice">Start practice</sys:String>
+    <sys:String x:Key="Str_TrainingFinishPractice">Finish and measure</sys:String>
+    <sys:String x:Key="Str_TrainingBackToTraining">Back to training</sys:String>
+    <sys:String x:Key="Str_TrainingTimer">TIME</sys:String>
+    <sys:String x:Key="Str_TrainingSummaryHeading">RESULT</sys:String>
+    <sys:String x:Key="Str_TrainingFirstMeasurement">The first measurement of this indicator is saved — the gain will show from the next one.</sys:String>
+    <sys:String x:Key="Str_TrainingBeforeAfter">Before practice {0:0} → after {1:0} {2} ({3})</sys:String>
+    <sys:String x:Key="Str_TrainingVsPrevious">Previous measurement {0:0} → now {1:0} {2} ({3})</sys:String>
+    <sys:String x:Key="Str_TrainingNoGainAdvice">No gain yet — that happens. Do not repeat the exercise right away: come back to it after a few hours of practice on texts or syllables.</sys:String>
+    <sys:String x:Key="Str_TrainingMeasurementDuration">Measurement length</sys:String>
+    <sys:String x:Key="Str_TrainingDurationSeconds">{0} s</sys:String>
+    <sys:String x:Key="Str_TrainingDurationMinutes">{0} min</sys:String>
+    <sys:String x:Key="Str_TrainingAgain">Again</sys:String>
+</ResourceDictionary>

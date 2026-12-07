@@ -1,0 +1,18 @@
+## .NET
+bin/
+obj/
+*.user
+publish/
+
+## Rider / VS
+.vs/
+.idea/
+*.suo
+
+## SQLite local dev DB (if created alongside the repo)
+*.db
+*.db-shm
+*.db-wal
+
+## Book scan (not ours to publish)
+*.pdf

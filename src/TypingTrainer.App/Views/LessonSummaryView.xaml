@@ -1,0 +1,92 @@
+<UserControl x:Class="TypingTrainer.App.Views.LessonSummaryView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:controls="clr-namespace:TypingTrainer.App.Controls"
+             mc:Ignorable="d"
+             Background="{StaticResource BackgroundBrush}"
+             d:DesignHeight="700" d:DesignWidth="1100">
+    <UserControl.Resources>
+        <controls:ErrorRateToBrushConverter x:Key="ErrorRateToBrush" />
+        <controls:ErrorRateToSoftBrushConverter x:Key="ErrorRateToSoftBrush" />
+        <controls:ErrorRateToGlyphConverter x:Key="ErrorRateToGlyph" />
+    </UserControl.Resources>
+
+    <Grid>
+        <StackPanel VerticalAlignment="Center" HorizontalAlignment="Center" Width="440">
+            <Border Background="{Binding Result.ErrorRate, Converter={StaticResource ErrorRateToSoftBrush}}" Width="56" Height="56" CornerRadius="28" HorizontalAlignment="Center" Margin="0,0,0,20">
+                <TextBlock Text="{Binding Result.ErrorRate, Converter={StaticResource ErrorRateToGlyph}}" FontSize="26" FontWeight="Bold"
+                           Foreground="{Binding Result.ErrorRate, Converter={StaticResource ErrorRateToBrush}}"
+                           HorizontalAlignment="Center" VerticalAlignment="Center" />
+            </Border>
+
+            <TextBlock Text="{DynamicResource Str_LessonSummaryHeading}" Style="{StaticResource HeadingXLStyle}" HorizontalAlignment="Center" />
+            <TextBlock Text="{Binding Result.LessonTitle}" Style="{StaticResource BodySecondaryStyle}" HorizontalAlignment="Center" Margin="0,4,0,20" />
+
+            <!-- Пройден/не пройден — явным текстом, а не только цветом значка выше, потому что от
+                 этого теперь буквально зависит, открылся ли следующий урок (см. HomeViewModel). -->
+            <Border CornerRadius="8" Padding="14,10" Margin="0,0,0,20" HorizontalAlignment="Center">
+                <Border.Style>
+                    <Style TargetType="Border">
+                        <Setter Property="Background" Value="{StaticResource SuccessSoftBrush}" />
+                        <Style.Triggers>
+                            <DataTrigger Binding="{Binding IsPassed}" Value="False">
+                                <Setter Property="Background" Value="{StaticResource WarningSoftBrush}" />
+                            </DataTrigger>
+                        </Style.Triggers>
+                    </Style>
+                </Border.Style>
+                <TextBlock Text="{Binding PassStatusText}" FontWeight="SemiBold" FontSize="13.5" TextWrapping="Wrap"
+                           HorizontalAlignment="Center" TextAlignment="Center">
+                    <TextBlock.Style>
+                        <Style TargetType="TextBlock">
+                            <Setter Property="Foreground" Value="{StaticResource SuccessBrush}" />
+                            <Style.Triggers>
+                                <DataTrigger Binding="{Binding IsPassed}" Value="False">
+                                    <Setter Property="Foreground" Value="#7C2D12" />
+                                </DataTrigger>
+                            </Style.Triggers>
+                        </Style>
+                    </TextBlock.Style>
+                </TextBlock>
+            </Border>
+
+            <Border Style="{StaticResource CardStyle}" Margin="0,0,0,24">
+                <StackPanel>
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{DynamicResource Str_SpeedLabel}" Style="{StaticResource BodySecondaryStyle}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{Binding SpeedText}" Style="{StaticResource StatValueStyle}" Foreground="{StaticResource AccentBrush}" />
+                    </Grid>
+                    <Grid Margin="0,0,0,16">
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{DynamicResource Str_ErrorsLabel}" Style="{StaticResource BodySecondaryStyle}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{Binding ErrorRateText}" Style="{StaticResource StatValueStyle}"
+                                   Foreground="{Binding Result.ErrorRate, Converter={StaticResource ErrorRateToBrush}}" />
+                    </Grid>
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="Auto" />
+                        </Grid.ColumnDefinitions>
+                        <TextBlock Grid.Column="0" Text="{DynamicResource Str_TotalKeystrokes}" Style="{StaticResource BodySecondaryStyle}" VerticalAlignment="Center" />
+                        <TextBlock Grid.Column="1" Text="{Binding Result.TotalKeystrokes}" Style="{StaticResource StatValueStyle}" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Center">
+                <Button Content="{DynamicResource Str_RetryLesson}" Style="{StaticResource PrimaryButtonStyle}" Command="{Binding RetryCommand}" Margin="0,0,10,0" />
+                <Button Content="{DynamicResource Str_BackToList}" Style="{StaticResource SecondaryButtonStyle}" Command="{Binding GoBackToListCommand}" Margin="0,0,10,0" />
+                <Button Content="{DynamicResource Str_Achievements}" Style="{StaticResource GhostButtonStyle}" Command="{Binding GoToAchievementsCommand}" />
+            </StackPanel>
+        </StackPanel>
+    </Grid>
+</UserControl>

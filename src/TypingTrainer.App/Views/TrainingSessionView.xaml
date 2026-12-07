@@ -1,0 +1,143 @@
+<UserControl x:Class="TypingTrainer.App.Views.TrainingSessionView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:controls="clr-namespace:TypingTrainer.App.Controls"
+             mc:Ignorable="d"
+             Focusable="True"
+             Background="{StaticResource BackgroundBrush}"
+             d:DesignHeight="700" d:DesignWidth="1100">
+    <UserControl.Resources>
+        <controls:CharStatusToBackgroundConverter x:Key="CharStatusToBackground" />
+        <controls:CharStatusToBorderBrushConverter x:Key="CharStatusToBorderBrush" />
+        <controls:ErrorRateToBrushConverter x:Key="ErrorRateToBrush" />
+        <!-- Пока идёт перерыв между замером и тренировкой, вместо строки текста — итог замера. -->
+        <Style x:Key="HiddenDuringIntermission" TargetType="FrameworkElement">
+            <Style.Triggers>
+                <DataTrigger Binding="{Binding IsIntermission}" Value="True">
+                    <Setter Property="Visibility" Value="Collapsed" />
+                </DataTrigger>
+            </Style.Triggers>
+        </Style>
+    </UserControl.Resources>
+
+    <!-- Та же компоновка, что у экрана экзамена (ExamView), плюс шаг тренировки и таймер. -->
+    <ScrollViewer VerticalScrollBarVisibility="Auto" HorizontalScrollBarVisibility="Disabled" Padding="40,28,40,24">
+    <Grid MinHeight="{Binding ViewportHeight, RelativeSource={RelativeSource AncestorType=ScrollViewer}}">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" MinHeight="120" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+        </Grid.RowDefinitions>
+
+        <StackPanel Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="{Binding PhaseTitle}" Style="{StaticResource CaptionStyle}" Foreground="{StaticResource AccentBrush}" FontWeight="SemiBold" />
+            <TextBlock Text="{Binding Title}" Style="{StaticResource HeadingLStyle}" Margin="0,2,0,0" />
+            <TextBlock Text="{Binding PhaseHint}" Style="{StaticResource BodySecondaryStyle}" TextWrapping="Wrap" Margin="0,4,0,0" />
+        </StackPanel>
+
+        <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,16">
+            <Button Content="{Binding ErrorSoundToggleLabel}" Command="{Binding ToggleErrorSoundCommand}"
+                    Style="{StaticResource GhostButtonStyle}" Padding="10,6" FontSize="12.5" />
+            <Button Content="{Binding LanguageToggleLabel}" Command="{Binding ToggleLanguageCommand}"
+                    Style="{StaticResource GhostButtonStyle}" Padding="10,6" FontSize="12.5" Margin="8,0,0,0" />
+
+            <Border Background="#FEE2E2" CornerRadius="8" Padding="12,8" Margin="16,0,0,0" VerticalAlignment="Center"
+                    Visibility="{Binding IsAwaitingCorrectKey, Converter={StaticResource BoolToVisibility}}">
+                <StackPanel Orientation="Horizontal">
+                    <TextBlock Text="●" Foreground="#DC2626" Margin="0,0,8,0" FontSize="10" VerticalAlignment="Center" />
+                    <TextBlock Text="{DynamicResource Str_WrongKeyBanner}" FontWeight="SemiBold" FontSize="13" Foreground="#7F1D1D" />
+                </StackPanel>
+            </Border>
+            <Border Background="{StaticResource AccentSoftBrush}" CornerRadius="8" Padding="12,8" Margin="16,0,0,0" VerticalAlignment="Center"
+                    Visibility="{Binding IsInCorrectionMode, Converter={StaticResource BoolToVisibility}}">
+                <TextBlock Text="{DynamicResource Str_CorrectionBanner}" FontWeight="SemiBold" FontSize="13" />
+            </Border>
+        </StackPanel>
+
+        <Border Grid.Row="2" Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderStrongBrush}"
+                BorderThickness="2" CornerRadius="14" Padding="32" Margin="0,0,0,16">
+            <Border.Effect>
+                <DropShadowEffect Color="#18181B" Opacity="0.08" BlurRadius="24" ShadowDepth="6" Direction="270" />
+            </Border.Effect>
+            <Grid>
+                <StackPanel HorizontalAlignment="Center" VerticalAlignment="Center" MaxWidth="560"
+                            Visibility="{Binding IsIntermission, Converter={StaticResource BoolToVisibility}}">
+                    <TextBlock Text="{Binding IntermissionText}" Style="{StaticResource BodyStyle}" FontSize="16" TextAlignment="Center" TextWrapping="Wrap" />
+                    <Button Content="{DynamicResource Str_TrainingStartPractice}" Style="{StaticResource PrimaryButtonStyle}"
+                            Command="{Binding StartPracticeCommand}" HorizontalAlignment="Center" Margin="0,16,0,0" />
+                </StackPanel>
+
+                <!-- Переносится целыми словами (LineWords) — см. CharDisplayItem.GroupIntoWords. -->
+                <ItemsControl ItemsSource="{Binding LineWords}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                              Style="{StaticResource HiddenDuringIntermission}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <ItemsControl ItemsSource="{Binding}">
+                                <ItemsControl.ItemsPanel>
+                                    <ItemsPanelTemplate>
+                                        <StackPanel Orientation="Horizontal" />
+                                    </ItemsPanelTemplate>
+                                </ItemsControl.ItemsPanel>
+                                <ItemsControl.ItemTemplate>
+                                    <DataTemplate>
+                                        <Border Background="{Binding Status, Converter={StaticResource CharStatusToBackground}}"
+                                                BorderBrush="{Binding Status, Converter={StaticResource CharStatusToBorderBrush}}"
+                                                BorderThickness="2" CornerRadius="4" Padding="2,3" Margin="1,4">
+                                            <TextBlock Text="{Binding Character}" FontSize="30" FontFamily="Cascadia Code, Consolas" Foreground="#18181B" />
+                                        </Border>
+                                    </DataTemplate>
+                                </ItemsControl.ItemTemplate>
+                            </ItemsControl>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </Grid>
+        </Border>
+
+        <StackPanel Grid.Row="3" Orientation="Horizontal" Margin="0,0,0,20">
+            <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush0}" BorderThickness="1"
+                    CornerRadius="8" Padding="16,10" Margin="0,0,12,0">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Str_TrainingTimer}" Style="{StaticResource CaptionStyle}" />
+                    <TextBlock Text="{Binding TimerText}" Style="{StaticResource StatValueStyle}" />
+                </StackPanel>
+            </Border>
+            <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush0}" BorderThickness="1"
+                    CornerRadius="8" Padding="16,10" Margin="0,0,12,0">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Str_Speed}" Style="{StaticResource CaptionStyle}" />
+                    <TextBlock Text="{Binding CurrentSpeedText}" Style="{StaticResource StatValueStyle}"
+                               Foreground="{StaticResource AccentBrush}" />
+                </StackPanel>
+            </Border>
+            <Border Background="{StaticResource SurfaceBrush}" BorderBrush="{StaticResource BorderBrush0}" BorderThickness="1"
+                    CornerRadius="8" Padding="16,10">
+                <StackPanel>
+                    <TextBlock Text="{DynamicResource Str_Errors}" Style="{StaticResource CaptionStyle}" />
+                    <TextBlock Text="{Binding CurrentErrorRateText}" Style="{StaticResource StatValueStyle}"
+                               Foreground="{Binding CurrentErrorRate, Converter={StaticResource ErrorRateToBrush}}" />
+                </StackPanel>
+            </Border>
+        </StackPanel>
+
+        <controls:KeyboardControl Grid.Row="4" Layout="{Binding Layout}" HighlightedChar="{Binding NextExpectedChar}"
+                                   HorizontalAlignment="Center" VerticalAlignment="Top" MaxWidth="700" Margin="0,12,0,0" />
+
+        <StackPanel Grid.Row="5" Orientation="Horizontal" Margin="0,20,0,0">
+            <Button Content="{DynamicResource Str_TrainingBackToTraining}" Command="{Binding GoBackCommand}" Style="{StaticResource SecondaryButtonStyle}" Margin="0,0,12,0" />
+            <Button Content="{DynamicResource Str_TrainingFinishPractice}" Command="{Binding FinishPracticeCommand}" Style="{StaticResource PrimaryButtonStyle}"
+                    Visibility="{Binding IsPractice, Converter={StaticResource BoolToVisibility}}" />
+        </StackPanel>
+    </Grid>
+    </ScrollViewer>
+</UserControl>

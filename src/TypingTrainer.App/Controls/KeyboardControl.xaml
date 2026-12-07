@@ -1,0 +1,74 @@
+<UserControl x:Class="TypingTrainer.App.Controls.KeyboardControl"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:TypingTrainer.App.Controls"
+             xmlns:d="http://schemas.microsoft.com/expression/blend/2008"
+             xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006"
+             mc:Ignorable="d"
+             d:DesignHeight="380" d:DesignWidth="900">
+    <UserControl.Resources>
+        <local:BoolToHighlightBrushConverter x:Key="HighlightToBrush" />
+
+        <!-- Фон плитки уже посчитан в коде (KeyDisplayItem.Background): нейтральный в покое, цвет
+             пальца — только когда клавишу нужно нажать прямо сейчас (см. KeyboardControl.xaml.cs).
+             Shift-вариант (например ":" для ";") показывается мелко в углу той же плитки, а не
+             отдельной соседней плиткой — это одна физическая клавиша. -->
+        <DataTemplate x:Key="KeyTemplate" DataType="{x:Type local:KeyDisplayItem}">
+            <Border Width="56" Height="56" Margin="4" CornerRadius="10"
+                    Background="{Binding Background}"
+                    BorderBrush="{Binding IsHighlighted, Converter={StaticResource HighlightToBrush}}"
+                    BorderThickness="3">
+                <Grid>
+                    <TextBlock Text="{Binding ShiftLabel}" HorizontalAlignment="Left" VerticalAlignment="Top"
+                               Margin="6,3,0,0" FontSize="11" FontWeight="SemiBold" Foreground="#71717A"
+                               Visibility="{Binding ShiftLabel, Converter={StaticResource StringNotEmptyToVisibility}}" />
+                    <TextBlock Text="{Binding Character}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                               FontSize="20" FontWeight="SemiBold" Foreground="#18181B" />
+                    <!-- Как на физической клавиатуре: маленький выступ на "домашних" клавишах
+                         указательных пальцев (F/J по физическому положению — независимо от языка,
+                         см. KeyboardControl.xaml.cs.BuildKeyDisplayItem), чтобы пальцы можно было
+                         находить на ощупь, не глядя на клавиатуру. -->
+                    <Border Width="18" Height="3" CornerRadius="1.5" Background="#71717A"
+                            HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,7"
+                            Visibility="{Binding IsHomeRowBump, Converter={StaticResource BoolToVisibility}}" />
+                </Grid>
+            </Border>
+        </DataTemplate>
+
+        <ItemsPanelTemplate x:Key="DigitsRowPanel">
+            <StackPanel Orientation="Horizontal" Margin="0,0,0,0" />
+        </ItemsPanelTemplate>
+        <ItemsPanelTemplate x:Key="UpperRowPanel">
+            <StackPanel Orientation="Horizontal" Margin="32,0,0,0" />
+        </ItemsPanelTemplate>
+        <ItemsPanelTemplate x:Key="HomeRowPanel">
+            <StackPanel Orientation="Horizontal" Margin="48,0,0,0" />
+        </ItemsPanelTemplate>
+        <ItemsPanelTemplate x:Key="LowerRowPanel">
+            <StackPanel Orientation="Horizontal" Margin="80,0,0,0" />
+        </ItemsPanelTemplate>
+    </UserControl.Resources>
+
+    <!-- Viewbox масштабирует фиксированную по пропорциям раскладку клавиш на весь доступный
+         контейнеру размер (и по ширине, и по высоте, что бы ни ограничивало сильнее) — так
+         клавиатура становится центральным элементом экрана урока, а не мелким виджетом в углу. -->
+    <Viewbox Stretch="Uniform" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel>
+            <ItemsControl x:Name="DigitsRow" ItemTemplate="{StaticResource KeyTemplate}" ItemsPanel="{StaticResource DigitsRowPanel}" />
+            <ItemsControl x:Name="UpperRow" ItemTemplate="{StaticResource KeyTemplate}" ItemsPanel="{StaticResource UpperRowPanel}" />
+            <ItemsControl x:Name="HomeRow" ItemTemplate="{StaticResource KeyTemplate}" ItemsPanel="{StaticResource HomeRowPanel}" />
+            <ItemsControl x:Name="LowerRow" ItemTemplate="{StaticResource KeyTemplate}" ItemsPanel="{StaticResource LowerRowPanel}" />
+
+            <!-- Пробел на экранной клавиатуре раньше никак не отображался, хотя нажимается чаще
+                 многих букв — теперь это отдельная полоса с той же логикой подсветки, что и клавиши. -->
+            <Border x:Name="SpaceBar" Width="320" Height="46" Margin="0,10,0,0" CornerRadius="10"
+                    Background="#F4F4F5" BorderBrush="Transparent" BorderThickness="3"
+                    HorizontalAlignment="Center">
+                <TextBlock Text="{DynamicResource Str_Space}" HorizontalAlignment="Center" VerticalAlignment="Center"
+                           FontSize="13" FontWeight="SemiBold" Foreground="#71717A" />
+            </Border>
+
+            <local:FingerHintControl x:Name="FingerHint" Margin="0,22,0,0" HorizontalAlignment="Center" />
+        </StackPanel>
+    </Viewbox>
+</UserControl>

@@ -1,0 +1,55 @@
+<Application x:Class="TypingTrainer.App.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:local="clr-namespace:TypingTrainer.App"
+             xmlns:vm="clr-namespace:TypingTrainer.App.ViewModels"
+             xmlns:views="clr-namespace:TypingTrainer.App.Views"
+             xmlns:controls="clr-namespace:TypingTrainer.App.Controls">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Styles/Theme.xaml" />
+                <!-- Русский — язык по умолчанию (до выбора профиля язык раскладки неизвестен).
+                     LocalizationService подменяет этот словарь на Strings.en.xaml, когда выбран
+                     профиль с английской раскладкой либо когда язык уже выбран вручную: явный
+                     выбор применяется ещё до первого экрана, см. App.OnStartup. -->
+                <ResourceDictionary Source="Localization/Strings.ru.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <BooleanToVisibilityConverter x:Key="BoolToVisibility" />
+            <controls:StringNotEmptyToVisibilityConverter x:Key="StringNotEmptyToVisibility" />
+
+            <!-- View-model-first навигация: WPF сам подставляет нужный View по типу текущей вьюмодели. -->
+            <DataTemplate DataType="{x:Type vm:ProfileSelectionViewModel}">
+                <views:ProfileSelectionView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:HomeViewModel}">
+                <views:HomeView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:LessonViewModel}">
+                <views:LessonView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:LessonSummaryViewModel}">
+                <views:LessonSummaryView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:AchievementsViewModel}">
+                <views:AchievementsView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:ExamViewModel}">
+                <views:ExamView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:ExamSummaryViewModel}">
+                <views:ExamSummaryView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:TrainingViewModel}">
+                <views:TrainingView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:TrainingSessionViewModel}">
+                <views:TrainingSessionView />
+            </DataTemplate>
+            <DataTemplate DataType="{x:Type vm:TrainingSummaryViewModel}">
+                <views:TrainingSummaryView />
+            </DataTemplate>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

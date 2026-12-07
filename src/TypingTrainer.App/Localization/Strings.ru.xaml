@@ -1,0 +1,136 @@
+<ResourceDictionary xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+                    xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+                    xmlns:sys="clr-namespace:System;assembly=System.Runtime">
+
+    <!-- ============================== ГЛАВНАЯ / СПИСОК УРОКОВ ============================== -->
+    <sys:String x:Key="Str_Subtitle">Курс слепой печати по методике книги ({0}). Профиль: {1}.</sys:String>
+    <sys:String x:Key="Str_LayoutNameRu">Русская (ЙЦУКЕН)</sys:String>
+    <sys:String x:Key="Str_LayoutNameEn">Английская (QWERTY)</sys:String>
+    <sys:String x:Key="Str_CourseProgress">{0}/{1} уроков пройдено</sys:String>
+    <!-- xml:space="preserve": без него XAML обрезает завершающий пробел, и выходило "Урок11". -->
+    <sys:String x:Key="Str_LessonPrefix" xml:space="preserve">Урок </sys:String>
+    <sys:String x:Key="Str_Next">ДАЛЕЕ</sys:String>
+    <sys:String x:Key="Str_Start">Начать</sys:String>
+    <sys:String x:Key="Str_Locked">Заблокировано</sys:String>
+    <sys:String x:Key="Str_LockedReason">Сначала пройдите урок {0} (не больше {1:0}% ошибок)</sys:String>
+    <sys:String x:Key="Str_Achievements">Табель достижений</sys:String>
+    <sys:String x:Key="Str_SwitchProfile">Сменить профиль</sys:String>
+
+    <!-- ============================== ЭКРАН УРОКА ============================== -->
+    <sys:String x:Key="Str_HideTips">ⓘ Скрыть советы, как заниматься</sys:String>
+    <sys:String x:Key="Str_ShowTips">ⓘ Показать советы, как заниматься</sys:String>
+    <sys:String x:Key="Str_ErrorSoundOn">Звук ошибок: включён</sys:String>
+    <sys:String x:Key="Str_ErrorSoundOff">Звук ошибок: выключен</sys:String>
+    <sys:String x:Key="Str_TipLookAtTextBold">Смотрите на печатаемый текст</sys:String>
+    <sys:String x:Key="Str_TipLookAtTextRest">— не на клавиатуру и не на руки. Экранная клавиатура и подсветка пальцев нужны, чтобы один раз запомнить, каким пальцем и куда бить, а не для того, чтобы следить за ними во время печати.</sys:String>
+    <sys:String x:Key="Str_TipHomePositionBold">Держите пальцы на основной позиции</sys:String>
+    <!-- {0}/{1} — реальные буквы домашнего ряда изучаемой РАСКЛАДКИ (не языка интерфейса!), см.
+         LessonViewModel.TipHomePositionText — иначе при русском интерфейсе поверх английской
+         раскладки текст лгал бы про ФЫВА/ОЛДЖ, хотя на клавиатуре ASDF/JKL;. -->
+    <sys:String x:Key="Str_TipHomePositionRest">(левая рука — {0}, правая — {1}) и возвращайте их туда после каждого удара по клавише.</sys:String>
+    <sys:String x:Key="Str_TipColorsBold">Цвета совпадают:</sys:String>
+    <sys:String x:Key="Str_TipColorsRest">цвет клавиши и цвет пальца под клавиатурой — один и тот же. Не уверены, каким пальцем бить, — посмотрите, какой палец подсветился.</sys:String>
+    <sys:String x:Key="Str_CorrectionBanner">Работа над ошибками — отрабатываем перепутанную пару клавиш</sys:String>
+    <sys:String x:Key="Str_WrongKeyBanner">Неверная клавиша — нажмите правильную, чтобы продолжить</sys:String>
+    <sys:String x:Key="Str_Speed">СКОРОСТЬ</sys:String>
+    <sys:String x:Key="Str_Errors">ОШИБКИ</sys:String>
+    <sys:String x:Key="Str_StrokesPerMinuteUnit">уд/мин</sys:String>
+    <sys:String x:Key="Str_LessonProgress">Прогресс урока: {0}%</sys:String>
+    <sys:String x:Key="Str_BackToList">Назад к списку уроков</sys:String>
+    <sys:String x:Key="Str_FinishLesson">Завершить урок</sys:String>
+    <sys:String x:Key="Str_Space">ПРОБЕЛ</sys:String>
+
+    <!-- ============================== ИТОГ УРОКА ============================== -->
+    <sys:String x:Key="Str_LessonSummaryHeading">Итог урока</sys:String>
+    <sys:String x:Key="Str_PassedStatus">Урок пройден — следующий урок открыт.</sys:String>
+    <sys:String x:Key="Str_FailedStatus">Урок не пройден: нужно не больше {0:0}% ошибок. Попробуйте ещё раз.</sys:String>
+    <sys:String x:Key="Str_SpeedLabel">Скорость</sys:String>
+    <sys:String x:Key="Str_ErrorsLabel">Ошибки</sys:String>
+    <sys:String x:Key="Str_TotalKeystrokes">Всего нажатий</sys:String>
+    <sys:String x:Key="Str_RetryLesson">Попробовать снова</sys:String>
+
+    <!-- ============================== ТАБЕЛЬ ДОСТИЖЕНИЙ ============================== -->
+    <sys:String x:Key="Str_AchievementsHeading">Табель достижений</sys:String>
+    <sys:String x:Key="Str_SpeedByAttemptChart">СКОРОСТЬ ПО ПОПЫТКАМ (УД/МИН)</sys:String>
+    <sys:String x:Key="Str_NoResults">Пока нет ни одной завершённой попытки — пройдите урок и нажмите "Завершить урок".</sys:String>
+    <sys:String x:Key="Str_KeystrokesUnit">нажатий</sys:String>
+
+    <!-- ============================== ЭКЗАМЕН НА СКОРОСТЬ ПЕЧАТИ ============================== -->
+    <sys:String x:Key="Str_ExamNotTakenYet">Пройдите входной экзамен сейчас, чтобы потом увидеть, насколько вы продвинулись.</sys:String>
+    <sys:String x:Key="Str_ExamInitialOnly">Входной результат: {0:0.#} {1}. Пройдите итоговый экзамен позже, чтобы увидеть разницу.</sys:String>
+    <sys:String x:Key="Str_StartInitialExam">Входной экзамен</sys:String>
+    <sys:String x:Key="Str_StartFinalExam">Итоговый экзамен</sys:String>
+    <sys:String x:Key="Str_InitialExamHeading">Входной экзамен</sys:String>
+    <sys:String x:Key="Str_FinalExamHeading">Итоговый экзамен</sys:String>
+    <sys:String x:Key="Str_ExamGoal">Напечатайте текст один раз в привычном темпе — это диагностика скорости и точности, а не урок.</sys:String>
+    <sys:String x:Key="Str_ExamProgress">Прогресс экзамена: {0}%</sys:String>
+    <sys:String x:Key="Str_FinishExam">Завершить экзамен</sys:String>
+    <sys:String x:Key="Str_ExamBaselineSaved">Входной результат сохранён — сравнение появится после итогового экзамена.</sys:String>
+    <!-- {0}/{1} — скорость "было/стало", {2} — единица измерения, {3} — знак и процент изменения. -->
+    <sys:String x:Key="Str_SpeedComparison">Скорость: {0:0.#} → {1:0.#} {2} ({3})</sys:String>
+    <sys:String x:Key="Str_ErrorRateComparison">Ошибки: {0:0.#%} → {1:0.#%}</sys:String>
+    <sys:String x:Key="Str_FinalExamLockedReason">Сначала пройдите все уроки, чтобы открыть итоговый экзамен.</sys:String>
+    <sys:String x:Key="Str_ExamReadyForFinal">Все уроки пройдены — можно сдавать итоговый экзамен.</sys:String>
+    <sys:String x:Key="Str_ExamFinalOnly">Итоговый результат: {0:0.#} {1}.</sys:String>
+
+    <!-- ============================== ВЫБОР ПРОФИЛЯ / ОКНО ============================== -->
+    <sys:String x:Key="Str_AppTitle">Тренажёр слепой печати</sys:String>
+    <sys:String x:Key="Str_ProfileHeading">Кто занимается?</sys:String>
+    <sys:String x:Key="Str_ProfileSubtitle">Локальные профили — прогресс и табель достижений у каждого свои.</sys:String>
+    <sys:String x:Key="Str_ProfileEnter">Войти</sys:String>
+    <sys:String x:Key="Str_ProfileRename">Переименовать</sys:String>
+    <sys:String x:Key="Str_ProfileDelete">Удалить</sys:String>
+    <sys:String x:Key="Str_ProfileSave">Сохранить</sys:String>
+    <sys:String x:Key="Str_ProfileCancel">Отмена</sys:String>
+    <sys:String x:Key="Str_ProfileDeleteConfirmPrefix">Удалить профиль «</sys:String>
+    <sys:String x:Key="Str_ProfileDeleteConfirmSuffix">»? Весь его прогресс и табель достижений будут стёрты безвозвратно.</sys:String>
+    <sys:String x:Key="Str_ProfileDeleteYes">Да, удалить</sys:String>
+    <sys:String x:Key="Str_ProfileEnglishLayoutOption">Английская раскладка (QWERTY) — по умолчанию русская (ЙЦУКЕН)</sys:String>
+    <sys:String x:Key="Str_ProfileCreate">Новый профиль</sys:String>
+    <sys:String x:Key="Str_ProfileNameEmpty">Введите имя профиля.</sys:String>
+    <sys:String x:Key="Str_ProfileNameTaken">Профиль с таким именем уже существует.</sys:String>
+
+    <!-- ============================== ТРЕНИРОВКА И ЗАМЕРЫ ============================== -->
+    <sys:String x:Key="Str_Training">Тренировка и замеры</sys:String>
+    <sys:String x:Key="Str_TrainingHeading">Тренировка и замеры скорости</sys:String>
+    <sys:String x:Key="Str_TrainingSubtitle">Табель достижений по книге: скорость письма текста, криптограмм, слогов и окончаний. Тренировка — это замер, упражнение и повторный замер; важна не абсолютная скорость, а прирост. Около половины времени отдавайте текстам.</sys:String>
+    <sys:String x:Key="Str_TrainingRecommendedHeading">ЧТО ТРЕНИРОВАТЬ СЕЙЧАС</sys:String>
+    <sys:String x:Key="Str_TrainingTextRowTitle">{0}, замер {1} мин</sys:String>
+    <sys:String x:Key="Str_TrainingExerciseLabel">упр. {0}</sys:String>
+    <sys:String x:Key="Str_TrainingBest">лучший: {0:0}</sys:String>
+    <sys:String x:Key="Str_TrainingNotMeasured">ещё не замерялось</sys:String>
+    <sys:String x:Key="Str_TrainingTrain">Тренировка</sys:String>
+    <sys:String x:Key="Str_TrainingMeasure30">Замер 30 с</sys:String>
+    <sys:String x:Key="Str_TrainingMeasureMinutes">Замер {0} мин</sys:String>
+    <sys:String x:Key="Str_TrainingPlateau">Скорость письма текста держится в зоне {0}–{1} уд/мин. На этой скорости задерживается большинство учащихся: рост идёт ступенями, и за плато обычно следует скачок. Продолжайте чередовать упражнения.</sys:String>
+    <sys:String x:Key="Str_ReasonMeasureTextFirst">Начните с замера скорости письма текста: с ней сравниваются все остальные показатели.</sys:String>
+    <sys:String x:Key="Str_ReasonNotMeasured">Ещё не замерялось.</sys:String>
+    <sys:String x:Key="Str_ReasonNotMeasuredWithTarget">Ещё не замерялось. Норма при вашей скорости письма текста: от {0:0} уд/мин.</sys:String>
+    <sys:String x:Key="Str_ReasonSyllablesBehind">Сейчас {0:0} уд/мин, а слоги должны опережать текст на 40–50: нужно от {1:0} уд/мин.</sys:String>
+    <sys:String x:Key="Str_ReasonVowelsBehind">Сейчас {0:0} уд/мин — отстаёт от текста больше чем на 20: нужно от {1:0} уд/мин.</sys:String>
+    <sys:String x:Key="Str_ReasonAnchorPairTooClose">Сейчас {0:0} уд/мин, а эта криптограмма должна опережать текст на 30–40: нужно от {1:0} уд/мин.</sys:String>
+    <sys:String x:Key="Str_ReasonCryptogramBehind">Сейчас {0:0} уд/мин при скорости письма текста {1:0}: криптограмма сократит паузы между пакетами знаков.</sys:String>
+    <sys:String x:Key="Str_ReasonKeepInRotation">Все соотношения в норме. Это упражнение дольше всех не выполнялось.</sys:String>
+    <sys:String x:Key="Str_TrainingStepMeasureOnly">ЗАМЕР СКОРОСТИ</sys:String>
+    <sys:String x:Key="Str_TrainingStepMeasureBefore">ШАГ 1 ИЗ 3 · ЗАМЕР ДО ТРЕНИРОВКИ</sys:String>
+    <sys:String x:Key="Str_TrainingStepPractice">ШАГ 2 ИЗ 3 · ТРЕНИРОВКА</sys:String>
+    <sys:String x:Key="Str_TrainingStepMeasureAfter">ШАГ 3 ИЗ 3 · ЗАМЕР ПОСЛЕ ТРЕНИРОВКИ</sys:String>
+    <sys:String x:Key="Str_TrainingMeasureStartHint">Замер начнётся с первого нажатия и продлится {0}. Печатайте в обычном темпе, без спешки.</sys:String>
+    <sys:String x:Key="Str_TrainingMeasuringHint">Идёт замер — печатайте в обычном темпе.</sys:String>
+    <sys:String x:Key="Str_TrainingMeasurementDone">Замер окончен и сохранён в табель.</sys:String>
+    <sys:String x:Key="Str_TrainingPracticeHint">Рекомендуемая длительность — около {0} мин. Когда закончите, нажмите «Закончить и сделать замер».</sys:String>
+    <sys:String x:Key="Str_TrainingIntermission">Замер до тренировки: {0:0} {1}, ошибок {2:0.#%}. Теперь тренировка — около {3} минут, затем повторный замер.</sys:String>
+    <sys:String x:Key="Str_TrainingStartPractice">Начать тренировку</sys:String>
+    <sys:String x:Key="Str_TrainingFinishPractice">Закончить и сделать замер</sys:String>
+    <sys:String x:Key="Str_TrainingBackToTraining">К табелю тренировок</sys:String>
+    <sys:String x:Key="Str_TrainingTimer">ВРЕМЯ</sys:String>
+    <sys:String x:Key="Str_TrainingSummaryHeading">ИТОГ</sys:String>
+    <sys:String x:Key="Str_TrainingFirstMeasurement">Первый замер по этому показателю сохранён в табель — прирост будет виден со следующего.</sys:String>
+    <sys:String x:Key="Str_TrainingBeforeAfter">До тренировки {0:0} → после {1:0} {2} ({3})</sys:String>
+    <sys:String x:Key="Str_TrainingVsPrevious">Прошлый замер {0:0} → сейчас {1:0} {2} ({3})</sys:String>
+    <sys:String x:Key="Str_TrainingNoGainAdvice">Прироста пока нет — так бывает. Не повторяйте упражнение сразу: вернитесь к нему через несколько часов тренировок в письме текстов или слогов.</sys:String>
+    <sys:String x:Key="Str_TrainingMeasurementDuration">Длительность замера</sys:String>
+    <sys:String x:Key="Str_TrainingDurationSeconds">{0} с</sys:String>
+    <sys:String x:Key="Str_TrainingDurationMinutes">{0} мин</sys:String>
+    <sys:String x:Key="Str_TrainingAgain">Ещё раз</sys:String>
+</ResourceDictionary>
